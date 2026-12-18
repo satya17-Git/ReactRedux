@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import AddToCart from "./AddToCart";
+import Logout from "./Logout";
+import "./Header.css";
 
 const Header = () => {
   return (
@@ -9,11 +11,14 @@ const Header = () => {
       <nav>
         <ul className="nav-links">
           <li>
-            <Link to="/">Home</Link>
+            <Link to="Product">Home</Link>
           </li>
         </ul>
       </nav>
-      <AddToCart />
+      <div className="header-actions">
+        <AddToCart />
+        <Logout />
+      </div>
     </header>
   );
 };

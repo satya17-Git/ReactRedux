@@ -1,20 +1,30 @@
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addItem, removeItem } from "./redux/slice";
-import { useEffect } from "react";
 import { fetchProducts } from "./redux/productSlice";
 import "./product.css";
 
 const Product = () => {
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(fetchProducts());
-  }, []);
+  const { items, status, error } = useSelector((state) => state.products);
 
   const productSelector = useSelector((state) => state.products.items);
   // console.log(productSelector);
 
   const cartSelector = useSelector((state) => state.cart.items);
+
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, []);
+
+  if (status === "loading") {
+    return <h2>Checking Authentication...</h2>;
+  }
+
+  if (status === "failed") {
+    return null;
+  }
 
   return (
     // <div className="product-card">
@@ -49,7 +59,8 @@ const Product = () => {
       {productSelector.length &&
         productSelector.map((item) => (
           <div className="card" key={item.id}>
-            <img src={item.thumbnail} />
+            {/* <img src={item.thumbnail} /> */}
+            <img src={item.imageUrl} />
             <div className="content">
               <div className="title">{item.title}</div>
               <div className="brand">{item.brand}</div>

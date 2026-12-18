@@ -7,7 +7,21 @@ const store = configureStore({
     reducer:{
         cart:cartReducer,
         products: productsReducer
-    }
+    },
+    middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(
+        (store) => (next) => (action) => {
+
+            if (action.type.endsWith("/rejected") && action.payload === "Token Invalid or Expired") {
+
+                localStorage.removeItem("token");
+
+                window.location.href = "/";
+            }
+
+            return next(action);
+        }
+    )
     
 })
 

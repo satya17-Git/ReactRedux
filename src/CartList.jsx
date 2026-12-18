@@ -33,10 +33,10 @@ function CartList() {
   };
 
   const OrderPlaceHandler = () => {
-    localStorage.clear();
     dispatch(clearAllItem());
+    localStorage.removeItem("cart");
     toast.success("Order Placed Successfully!");
-    navigate("/");
+    navigate("/Product");
   };
 
   return (
